@@ -1,0 +1,78 @@
+{
+  "json_format_version": [1, 0],
+  "smartctl": {
+    "version": [7, 4],
+    "svn_revision": "5530",
+    "platform_info": "x86_64-linux",
+    "build_info": "fixture",
+    "argv": ["smartctl", "-a", "-j", "/dev/sda"],
+    "exit_status": 0
+  },
+  "local_time": {
+    "time_t": 1765140300,
+    "asctime": "Mon Dec  7 21:45:00 2026 UTC"
+  },
+  "device": {
+    "name": "/dev/sda",
+    "info_name": "/dev/sda",
+    "type": "sat",
+    "protocol": "ATA"
+  },
+  "model_name": "FAKE-WD40EFRX",
+  "serial_number": "FAKEWDDJ324KSO",
+  "wwn": { "naa": 5, "oui": 3300, "id": 169090604 },
+  "firmware_version": "82.00A82",
+  "user_capacity": { "blocks": 7814037168, "bytes": 4000787030016 },
+  "logical_block_size": 512,
+  "physical_block_size": 4096,
+  "rotation_rate": 5400,
+  "form_factor": { "ata_value": 2, "name": "3.5 inches" },
+  "smart_status": { "passed": false },
+  "smart_support": { "available": true, "enabled": true },
+  "power_on_time": { "hours": 18432 },
+  "power_cycle_count": 91,
+  "temperature": { "current": 41 },
+  "ata_smart_attributes": {
+    "revision": 16,
+    "table": [
+      {
+        "id": 5,
+        "name": "Reallocated_Sector_Ct",
+        "value": 1,
+        "worst": 1,
+        "thresh": 10,
+        "when_failed": "now",
+        "flags": {
+          "value": 51,
+          "string": "prefailure",
+          "prefailure": true,
+          "updated_online": true,
+          "performance": false,
+          "error_rate": false,
+          "event_count": true,
+          "auto_keep": false
+        },
+        "raw": { "value": 48, "string": "48" }
+      },
+      {
+        "id": 194,
+        "name": "Temperature_Celsius",
+        "value": 59,
+        "worst": 45,
+        "thresh": 0,
+        "when_failed": "",
+        "flags": {
+          "value": 34,
+          "string": "old_age",
+          "prefailure": false,
+          "updated_online": true,
+          "performance": false,
+          "error_rate": false,
+          "event_count": false,
+          "auto_keep": false
+        },
+        "raw": { "value": 41, "string": "41" }
+      }
+    ]
+  }
+}

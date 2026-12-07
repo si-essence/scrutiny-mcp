@@ -1,0 +1,153 @@
+{
+  "project": "AnalogJ/scrutiny",
+  "version": "0.10.0",
+  "license": "MIT",
+  "commit": "3ae9db201f5c51751d4b6779593f90144a128bf0",
+  "tag": "v0.10.0",
+  "tagObject": "528c02e3d3f7c74a2184f0d6c0c71533971616c0",
+  "root": ".",
+  "sourceSha256": "23490cd37f28d318b3d073531e118cfd802cac5264f24cc36272e9e9ae82829b",
+  "routeTreeSha256": "9e37d30d9e060ec1ddfbd174e18c8cb8b00687aaca72a55cd4a0e5526174ccfa",
+  "extractor": "Hand-written route facts from AnalogJ/scrutiny v0.10.0 webapp/backend/pkg/web/server.go (method, path, handler). Gin StaticFS is counted as GET and HEAD on /web/*filepath. NoRoute is the SPA fallback. Purposes are original. Upstream source is not copied into this package. scripts/gen-operations.mjs maps or excludes every inventory route.",
+  "files": [
+    {
+      "path": "webapp/backend/pkg/web/server.go",
+      "sha256": "23490cd37f28d318b3d073531e118cfd802cac5264f24cc36272e9e9ae82829b"
+    }
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "operationId": "get_api_health",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "HealthCheck"
+    },
+    {
+      "method": "POST",
+      "path": "/api/health/notify",
+      "operationId": "post_api_health_notify",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "SendTestNotification"
+    },
+    {
+      "method": "POST",
+      "path": "/api/devices/register",
+      "operationId": "post_api_devices_register",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "RegisterDevices"
+    },
+    {
+      "method": "GET",
+      "path": "/api/summary",
+      "operationId": "get_api_summary",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "GetDevicesSummary"
+    },
+    {
+      "method": "GET",
+      "path": "/api/summary/temp",
+      "operationId": "get_api_summary_temp",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "GetDevicesSummaryTempHistory"
+    },
+    {
+      "method": "POST",
+      "path": "/api/collector/error",
+      "operationId": "post_api_collector_error",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "CollectorError"
+    },
+    {
+      "method": "POST",
+      "path": "/api/device/{scrutiny_uuid}/smart",
+      "operationId": "post_api_device_smart",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "UploadDeviceMetrics"
+    },
+    {
+      "method": "POST",
+      "path": "/api/device/{scrutiny_uuid}/selftest",
+      "operationId": "post_api_device_selftest",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "UploadDeviceSelfTests"
+    },
+    {
+      "method": "GET",
+      "path": "/api/device/{scrutiny_uuid}/details",
+      "operationId": "get_api_device_details",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "GetDeviceDetails"
+    },
+    {
+      "method": "POST",
+      "path": "/api/device/{scrutiny_uuid}/archive",
+      "operationId": "post_api_device_archive",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "ArchiveDevice"
+    },
+    {
+      "method": "POST",
+      "path": "/api/device/{scrutiny_uuid}/unarchive",
+      "operationId": "post_api_device_unarchive",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "UnarchiveDevice"
+    },
+    {
+      "method": "POST",
+      "path": "/api/device/{scrutiny_uuid}/friendly_name",
+      "operationId": "post_api_device_friendly_name",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "SetDeviceFriendlyName"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/device/{scrutiny_uuid}",
+      "operationId": "delete_api_device",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "DeleteDevice"
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings",
+      "operationId": "get_api_settings",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "GetSettings"
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings",
+      "operationId": "post_api_settings",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "SaveSettings"
+    },
+    {
+      "method": "GET",
+      "path": "/web/*filepath",
+      "operationId": "get_web_static",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "StaticFS"
+    },
+    {
+      "method": "HEAD",
+      "path": "/web/*filepath",
+      "operationId": "head_web_static",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "StaticFS"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "operationId": "get_root",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "redirect_web"
+    },
+    {
+      "method": "ANY",
+      "path": "/*",
+      "operationId": "noroute_frontend_index",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "handler": "NoRoute"
+    }
+  ]
+}

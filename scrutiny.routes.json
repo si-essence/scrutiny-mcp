@@ -1,0 +1,229 @@
+{
+  "source": {
+    "project": "AnalogJ/scrutiny",
+    "version": "0.10.0",
+    "license": "MIT",
+    "commit": "3ae9db201f5c51751d4b6779593f90144a128bf0",
+    "tag": "v0.10.0",
+    "tagObject": "528c02e3d3f7c74a2184f0d6c0c71533971616c0",
+    "root": ".",
+    "sourceSha256": "23490cd37f28d318b3d073531e118cfd802cac5264f24cc36272e9e9ae82829b",
+    "routeTreeSha256": "9e37d30d9e060ec1ddfbd174e18c8cb8b00687aaca72a55cd4a0e5526174ccfa",
+    "files": [
+      {
+        "path": "webapp/backend/pkg/web/server.go",
+        "sha256": "23490cd37f28d318b3d073531e118cfd802cac5264f24cc36272e9e9ae82829b"
+      }
+    ]
+  },
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "operationId": "get_api_health",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": false,
+      "tool": "scrutiny_health",
+      "action": "check",
+      "write": false,
+      "destructive": false,
+      "summary": "Check sqlite and InfluxDB. Scrutiny returns success true when both respond."
+    },
+    {
+      "method": "POST",
+      "path": "/api/health/notify",
+      "operationId": "post_api_health_notify",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": false,
+      "tool": "scrutiny_health",
+      "action": "notify",
+      "write": true,
+      "destructive": false,
+      "summary": "Send the configured test notification. With no notify urls, Scrutiny returns success false and an errors list."
+    },
+    {
+      "method": "POST",
+      "path": "/api/devices/register",
+      "operationId": "post_api_devices_register",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": false,
+      "tool": "scrutiny_collector",
+      "action": "register",
+      "write": true,
+      "destructive": false,
+      "summary": "Register collector devices. The body is sent as {data: devices}. A device without a scrutiny UUID is skipped by Scrutiny."
+    },
+    {
+      "method": "GET",
+      "path": "/api/summary",
+      "operationId": "get_api_summary",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": false,
+      "tool": "scrutiny_summary",
+      "action": "summary",
+      "write": false,
+      "destructive": false,
+      "summary": "Read the dashboard device summary, including device status and the latest SMART temperature and power-on hours."
+    },
+    {
+      "method": "GET",
+      "path": "/api/summary/temp",
+      "operationId": "get_api_summary_temp",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": false,
+      "tool": "scrutiny_summary",
+      "action": "temperature",
+      "write": false,
+      "destructive": false,
+      "summary": "Read temperature history for every device. duration_key defaults to week in Scrutiny. Allowed values are day, week, month, year, and forever."
+    },
+    {
+      "method": "POST",
+      "path": "/api/collector/error",
+      "operationId": "post_api_collector_error",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": false,
+      "tool": "scrutiny_collector",
+      "action": "report_error",
+      "write": true,
+      "destructive": false,
+      "summary": "Report that the collector could not gather data. Scrutiny may send a notification when on_smartctl_error is enabled."
+    },
+    {
+      "method": "POST",
+      "path": "/api/device/{scrutiny_uuid}/smart",
+      "operationId": "post_api_device_smart",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": false,
+      "tool": "scrutiny_collector",
+      "action": "upload_smart",
+      "write": true,
+      "destructive": false,
+      "summary": "Upload one smartctl JSON document for a registered device. Extra smartctl keys are forwarded. This updates device identity, SMART history, temperature, and device status, and it may notify."
+    },
+    {
+      "method": "POST",
+      "path": "/api/device/{scrutiny_uuid}/selftest",
+      "operationId": "post_api_device_selftest",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": true,
+      "reason": "UploadDeviceSelfTests is an empty handler. The route is registered and writes nothing, so it is not a tool."
+    },
+    {
+      "method": "GET",
+      "path": "/api/device/{scrutiny_uuid}/details",
+      "operationId": "get_api_device_details",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": false,
+      "tool": "scrutiny_devices",
+      "action": "details",
+      "write": false,
+      "destructive": false,
+      "summary": "Read one device, SMART history for duration_key (Scrutiny defaults to forever), and metadata. The connector adds failing_attributes for attributes that are failing now or have a failed status bit."
+    },
+    {
+      "method": "POST",
+      "path": "/api/device/{scrutiny_uuid}/archive",
+      "operationId": "post_api_device_archive",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": false,
+      "tool": "scrutiny_devices",
+      "action": "archive",
+      "write": true,
+      "destructive": false,
+      "summary": "Archive a device so the dashboard can hide it. The row stays in sqlite."
+    },
+    {
+      "method": "POST",
+      "path": "/api/device/{scrutiny_uuid}/unarchive",
+      "operationId": "post_api_device_unarchive",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": false,
+      "tool": "scrutiny_devices",
+      "action": "unarchive",
+      "write": true,
+      "destructive": false,
+      "summary": "Return an archived device to the active dashboard list."
+    },
+    {
+      "method": "POST",
+      "path": "/api/device/{scrutiny_uuid}/friendly_name",
+      "operationId": "post_api_device_friendly_name",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": false,
+      "tool": "scrutiny_devices",
+      "action": "friendly_name",
+      "write": true,
+      "destructive": false,
+      "summary": "Set the stored friendly name. An empty string clears it. An unknown device is HTTP 404."
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/device/{scrutiny_uuid}",
+      "operationId": "delete_api_device",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": false,
+      "tool": "scrutiny_devices",
+      "action": "delete",
+      "write": true,
+      "destructive": true,
+      "summary": "Delete a device row. SMART history in InfluxDB is not removed by this route."
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings",
+      "operationId": "get_api_settings",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": false,
+      "tool": "scrutiny_settings",
+      "action": "get",
+      "write": false,
+      "destructive": false,
+      "summary": "Read UI settings stored in sqlite (theme, layout, temperature unit, collector and metrics flags)."
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings",
+      "operationId": "post_api_settings",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": false,
+      "tool": "scrutiny_settings",
+      "action": "save",
+      "write": true,
+      "destructive": false,
+      "summary": "Replace the stored settings object. Scrutiny decodes the JSON into the settings struct, so omitted fields are saved as zero values."
+    },
+    {
+      "method": "GET",
+      "path": "/web/*filepath",
+      "operationId": "get_web_static",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": true,
+      "reason": "Frontend static files from Gin StaticFS. The dashboard HTML, JavaScript, and CSS are not an API."
+    },
+    {
+      "method": "HEAD",
+      "path": "/web/*filepath",
+      "operationId": "head_web_static",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": true,
+      "reason": "HEAD for the same frontend static tree. Gin StaticFS registers GET and HEAD."
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "operationId": "get_root",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": true,
+      "reason": "Redirects the base URL to /web. It is the dashboard entry, not a JSON API."
+    },
+    {
+      "method": "ANY",
+      "path": "/*",
+      "operationId": "noroute_frontend_index",
+      "sourceFile": "webapp/backend/pkg/web/server.go",
+      "exclude": true,
+      "reason": "Gin NoRoute serves the frontend index.html for unknown paths, including unknown /api paths. It is not a JSON 404."
+    }
+  ]
+}
